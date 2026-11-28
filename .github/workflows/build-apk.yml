@@ -47,7 +47,17 @@ jobs:
           fi
 
       - name: Build debug + release APKs
-        run: gradle assembleDebug assembleRelease --stacktrace
+        run: |
+          set +e
+          gradle assembleDebug assembleRelease --continue --console=plain > build.log 2>&1
+          code=$?
+          cat build.log
+          if [ $code -ne 0 ]; then
+            # Surface compiler errors as one public annotation so they are easy to copy.
+            ERRS=$(grep -E '^e: |error:|What went wrong|Execution failed|^> ' build.log | sed 's#file:///home/runner/work/NEWS360/NEWS360/##' | sed 's/%/%25/g' | head -200 | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Build errors::${ERRS}"
+          fi
+          exit $code
 
       - uses: actions/upload-artifact@v4
         with:
