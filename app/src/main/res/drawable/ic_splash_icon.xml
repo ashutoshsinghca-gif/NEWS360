@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 288dp canvas with the logo inside the central 192dp circle (splash-screen safe zone). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <path
+        android:fillColor="#B71C1C"
+        android:pathData="M144,144m-96,0a96,96 0 1,1 192,0a96,96 0 1,1 -192,0" />
+    <group
+        android:translateX="115"
+        android:translateY="108"
+        android:scaleX="1.8"
+        android:scaleY="1.8">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-8,-2h48a4,4 0 0,1 4,4v32a4,4 0 0,1 -4,4h-48a4,4 0 0,1 -4,-4v-32a4,4 0 0,1 4,-4z" />
+        <path
+            android:fillColor="#B71C1C"
+            android:pathData="M-5,2h20v14h-20z M19,2h18v3h-18z M19,8h18v3h-18z M19,14h12v3h-12z M-5,20h42v3h-42z M-5,26h42v3h-42z M-5,32h30v3h-30z" />
+    </group>
+</vector>
